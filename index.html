@@ -4,54 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarjetas de Anki · Neuroanatomía y neurociencias</title>
-<meta name="description" content="Descarga gratis las tarjetas de Anki del libro Neuroanatomía y neurociencias.">
+<meta name="description" content="Descarga gratis las tarjetas de Anki del libro Neuroanatomía y neurociencias, capítulo a capítulo.">
 <style>
-  :root { --verde: #1b7276; --suave: #eaf3f3; --texto: #1d2b2f; }
-  * { box-sizing: border-box; }
-  body { margin: 0; border-top: 10px solid var(--verde); background: #fff; color: var(--texto);
-         font: 18px/1.55 Cambria, Georgia, serif; }
-  main { max-width: 600px; margin: 0 auto; padding: 32px 20px 48px; }
-  .serie, h1, h2, .boton { font-family: Arial, Helvetica, sans-serif; }
-  .serie { margin: 0; color: var(--verde); font-size: 13px; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
-  h1 { margin: 6px 0 16px; color: var(--verde); font-size: 34px; line-height: 1.15; }
-  h2 { margin: 40px 0 8px; font-size: 21px; }
-  .boton { display: block; margin: 28px 0 10px; padding: 18px; border-radius: 8px; background: var(--verde); color: #fff;
-           font-size: 19px; font-weight: bold; text-align: center; text-decoration: none; }
-  .boton:hover { background: #14575a; }
+  :root { --verde: #1b7276; --oscuro: #123f44; --suave: #e7f2f2; --texto: #1d2b2f; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: #fff; color: var(--texto); font: 17px/1.55 Cambria, Georgia, serif; }
+  h1, h2, h3, .boton, .num, summary, nav { font-family: Arial, Helvetica, sans-serif; }
+  .banda { padding: clamp(32px, 5vw, 60px) max(20px, calc((100vw - 1040px) / 2)); }
+  .portada { background: #a9d3d3; display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: center; padding-block: 32px; }
+  .portada img { width: 100%; height: auto; mix-blend-mode: multiply; display: block; }
+  h1 { margin: 0 0 14px; color: var(--oscuro); font-size: clamp(33px, 5.2vw, 50px); line-height: 1.06; }
+  .portada p { margin: 0 0 20px; font-size: 19px; }
+  .boton { display: inline-block; padding: 15px 22px; border-radius: 8px; background: var(--oscuro); color: #fff; font-weight: bold; text-decoration: none; }
+  .boton:hover { background: #0b2b2f; }
+  .portada .version { margin: 14px 0 0; font-size: 15px; }
+  h2 { margin: 0 0 8px; color: var(--oscuro); font-size: 28px; line-height: 1.2; }
+  h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+  .lista { list-style: none; margin: 24px 0 0; padding: 0; }
+  .lista li { display: grid; grid-template-columns: 54px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid #bcd6d7; }
+  .lista .num { font-size: 42px; font-weight: bold; color: var(--verde); line-height: 1; }
+  .lista p { margin: 2px 0 0; font-size: 15px; color: #47585d; }
+  .lista .boton { padding: 12px 18px; background: #fff; color: var(--verde); box-shadow: inset 0 0 0 2px var(--verde); font-size: 15px; }
+  .lista .boton:hover { background: var(--suave); }
+  .lista .primero .boton { background: var(--verde); color: #fff; }
+  .ejemplo { background: var(--oscuro); color: #fff; }
+  .ejemplo h2 { color: #fff; }
+  details { max-width: 680px; margin-top: 20px; padding: 24px; border-radius: 12px; background: #fff; color: var(--texto); }
+  summary { cursor: pointer; font-weight: bold; font-size: 19px; line-height: 1.4; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .junto { white-space: nowrap; }
+  summary .ver { display: block; margin-top: 16px; color: var(--verde); font-size: 15px; }
+  details[open] summary .ver { display: none; }
+  details hr { border: 0; border-top: 2px solid var(--verde); margin: 18px 0; }
+  details small { color: var(--verde); font-size: 14px; }
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .pasos p, .pasos ul { margin: 6px 0 0; }
+  .pasos ul { padding-left: 18px; }
   a { color: var(--verde); }
-  a:focus-visible { outline: 3px solid #e0a030; outline-offset: 3px; }
-  .version { margin: 0; font-size: 16px; text-align: center; }
-  ol { margin: 0; padding-left: 26px; }
-  ol > li { margin: 16px 0; }
-  ul { margin: 6px 0 0; padding-left: 20px; }
-  ul a { display: inline-block; padding: 5px 0; }
-  .nota { margin-top: 32px; padding: 14px 16px; border-radius: 8px; background: var(--suave); }
+  .pasos li li a { display: inline-block; padding: 6px 0; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #e0a030; outline-offset: 3px; }
+  footer { background: var(--suave); }
+  footer p { margin: 0; max-width: 680px; }
+  @media (max-width: 680px) {
+    .portada { grid-template-columns: 1fr; gap: 8px; }
+    .portada img { width: 74%; margin: 0 auto -10px; }
+    .pasos { grid-template-columns: 1fr; }
+    .lista li { grid-template-columns: 34px 1fr auto; gap: 12px; }
+    .lista .num { font-size: 32px; }
+    .lista .boton { padding: 12px; }
+  }
 </style>
 </head>
 <body>
+<header class="banda portada">
+  <div>
+    <h1>Neuroanatomía y neurociencias</h1>
+    <p>Las tarjetas de Anki del libro. Lee un capítulo, descarga sus tarjetas y repásalo.</p>
+    <a class="boton" href="Neuroanatomia-capitulo-1.apkg" download>Empezar por el capítulo 1</a>
+    <p class="version">Gratis. <!-- Al actualizar las tarjetas, cambia esta fecha en los dos sitios. -->Versión del <time datetime="2026-12-25">25 de diciembre de 2026</time></p>
+  </div>
+  <img src="cerebro.webp" alt="Dibujo de un corte medial del encéfalo, de la portada del libro" width="1000" height="957">
+</header>
 <main>
-  <p class="serie">Neuroanatomía · Fundamentos</p>
-  <h1>Neuroanatomía y neurociencias</h1>
-  <p>Tarjetas de Anki para repasar el libro: preguntas y figuras para completar.</p>
-
-  <a class="boton" href="Neuroanatomia.apkg" download="Neuroanatomia.apkg">Descargar las tarjetas</a>
-  <!-- Al reemplazar el mazo, cambia también esta fecha (en los dos sitios). -->
-  <p class="version">Versión del <time datetime="2026-12-25">25 de diciembre de 2026</time></p>
-
-  <h2>Cómo empezar</h2>
-  <ol>
-    <li><strong>Instala Anki.</strong>
-      <ul>
+  <section class="banda">
+    <h2>Añade cada capítulo cuando lo leas</h2>
+    <p>Todos van al mismo mazo de Anki. Al añadir uno, conservas tu progreso en los anteriores.</p>
+    <ol class="lista">
+      <li class="primero"><span class="num">1</span><div><h3>Introducción a las neurociencias</h3><p>86 tarjetas</p></div><a class="boton" href="Neuroanatomia-capitulo-1.apkg" download aria-label="Descargar el capítulo 1">Descargar</a></li>
+      <li><span class="num">2</span><div><h3>Embriología e histogénesis</h3><p>78 tarjetas</p></div><a class="boton" href="Neuroanatomia-capitulo-2.apkg" download aria-label="Descargar el capítulo 2">Descargar</a></li>
+      <li><span class="num">3</span><div><h3>Citología del sistema nervioso</h3><p>73 tarjetas</p></div><a class="boton" href="Neuroanatomia-capitulo-3.apkg" download aria-label="Descargar el capítulo 3">Descargar</a></li>
+      <li><span class="num">4</span><div><h3>Fisiología de las fibras nerviosas</h3><p>72 tarjetas</p></div><a class="boton" href="Neuroanatomia-capitulo-4.apkg" download aria-label="Descargar el capítulo 4">Descargar</a></li>
+      <li><span class="num">5</span><div><h3>Sistema nervioso periférico</h3><p>86 tarjetas</p></div><a class="boton" href="Neuroanatomia-capitulo-5.apkg" download aria-label="Descargar el capítulo 5">Descargar</a></li>
+    </ol>
+    <p>¿Ya leíste todo el libro? <a href="Neuroanatomia.apkg" download>Descarga los cinco capítulos juntos</a> (395 tarjetas).</p>
+  </section>
+  <section class="banda ejemplo">
+    <h2>Prueba una tarjeta</h2>
+    <details>
+      <summary>¿Por qué la punción lumbar se hace en espacios como L3–L4 o <span class="junto">L4–L5?</span><span class="ver">Mostrar la respuesta</span></summary>
+      <hr>
+      <p>Porque quedan por debajo del cono medular: la aguja llega a la cisterna lumbar, que contiene LCR y raíces, y no a la médula.</p>
+      <p>La médula suele terminar en L1–L2. Por debajo, el espacio subaracnoideo se ensancha y forma la cisterna lumbar.</p>
+      <small>Capítulo 1, sección 1.6</small>
+    </details>
+  </section>
+  <section class="banda">
+    <h2>Cómo empezar</h2>
+    <ol class="pasos">
+      <li><h3>Instala Anki</h3><ul>
         <li><a href="https://play.google.com/store/apps/details?id=com.ichi2.anki">Android: AnkiDroid</a> (gratis)</li>
         <li><a href="https://apps.apple.com/app/id373493387">iPhone y iPad: AnkiMobile</a> (de pago)</li>
-        <li><a href="https://apps.ankiweb.net/">Computadora: Anki</a> (gratis)</li>
-      </ul>
-    </li>
-    <li><strong>Descarga el mazo</strong> con el botón de arriba.</li>
-    <li><strong>Abre el archivo</strong> <em>Neuroanatomia.apkg</em> con Anki y acepta importarlo.</li>
-  </ol>
-
-  <p class="nota">¿Ya tenías las tarjetas? Descarga la versión nueva y ábrela igual: se actualizan y conservas tu progreso.</p>
+        <li><a href="https://apps.ankiweb.net/">Computadora: Anki</a> (gratis)</li></ul></li>
+      <li><h3>Descarga el capítulo 1</h3><p>Abre el archivo con Anki y acepta importarlo. No hace falta cambiar ninguna opción.</p></li>
+      <li><h3>Sigue con el libro</h3><p>Cuando termines de leer otro capítulo, vuelve a esta página y añade sus tarjetas.</p></li>
+    </ol>
+  </section>
 </main>
+<footer class="banda"><p><strong>¿Hay una versión nueva?</strong> Descarga otra vez los capítulos que ya tienes y ábrelos igual: las tarjetas se actualizan y conservas tu progreso.</p></footer>
 </body>
 </html>
